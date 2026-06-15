@@ -31,9 +31,10 @@ header{border-bottom:1px solid var(--line);background:rgba(250,247,242,.86);back
 .hero{padding:64px 0 30px;border-bottom:1px solid var(--line)}
 .hero h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(34px,5vw,56px);line-height:1.05;margin:14px 0 16px;max-width:18ch}
 .hero p{max-width:62ch;color:var(--ink-soft);font-size:16px;margin:0}
-.legend{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px;font-size:12.5px;color:var(--ink-soft)}
+.legend{display:flex;gap:14px 26px;flex-wrap:wrap;margin-top:26px;font-size:12.5px;color:var(--ink-soft)}
+.legend-item{display:inline-flex;align-items:center;gap:8px}
 .legend b{color:var(--ink);font-weight:600}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.dot{display:inline-block;width:7px;height:7px;min-width:7px;border-radius:50%;flex:0 0 7px}
 /* brand stat strip */
 .brands{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:34px 0}
 .bcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
@@ -43,6 +44,33 @@ header{border-bottom:1px solid var(--line);background:rgba(250,247,242,.86);back
 .bstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat .n{font-family:'Playfair Display',serif;font-size:27px;font-weight:600;line-height:1}
 .stat .l{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-top:5px}
+/* playbook */
+.playbook{padding:16px 0 42px}
+.playbook-head{border-top:1px solid var(--line);padding-top:38px;margin-bottom:24px}
+.playbook h2{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,44px);font-weight:500;line-height:1.08;margin:10px 0 12px;max-width:16ch}
+.playbook-read{max-width:74ch;color:var(--ink-soft);font-size:15.5px;margin:0}
+.pattern-list{display:grid;gap:12px;margin:26px 0 32px}
+.pattern-row{display:grid;grid-template-columns:58px 190px 1fr;gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 1px 2px rgba(26,23,20,.03)}
+.rank{font-family:'Playfair Display',serif;font-size:28px;font-weight:600;line-height:1;color:var(--gold)}
+.tag-chip,.angle-chip{display:inline-flex;align-items:center;width:max-content;max-width:100%;border:1px solid currentColor;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.15}
+.tag-chip{color:#fff;border-color:transparent}
+.pattern-do{font-weight:500;line-height:1.45}
+.pattern-ex{font-family:'Playfair Display',serif;font-style:italic;color:var(--ink);margin-top:7px}
+.pattern-proof{font-size:12px;color:var(--ink-soft);margin-top:6px}
+.briefs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:10px 0 28px}
+.brief-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:13px}
+.brief-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.brief-n{font-family:'Playfair Display',serif;font-size:42px;line-height:.9;color:var(--gold)}
+.brief-card h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;line-height:1.1;margin:0}
+.brief-headline{font-family:'Playfair Display',serif;font-size:20px;line-height:1.25;color:var(--ink);margin:0}
+.brief-card p{margin:0;color:var(--ink-soft);font-size:13px;line-height:1.5}
+.brief-card strong{color:var(--ink);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.priority{display:inline-flex;align-items:center;width:max-content;border:1px solid var(--gold);border-radius:999px;padding:5px 10px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+.priority.first{background:var(--gold);color:#fff}
+.avoid{background:#fff9f6;border:1px solid #ead8cf;border-left:4px solid #B7724A;border-radius:13px;padding:20px 22px}
+.avoid h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;margin:0 0 10px;color:var(--ink)}
+.avoid ul{margin:0;padding-left:18px;color:#7A5141}
+.avoid li+li{margin-top:7px}
 /* controls */
 .controls{position:sticky;top:65px;z-index:30;background:rgba(250,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 0}
 .controls-in{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -57,8 +85,8 @@ select{font:inherit;font-size:13px;padding:8px 30px 8px 13px;border:1px solid va
 .count{font-size:12.5px;color:var(--ink-soft)}
 /* grid */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:34px 0 80px}
-@media(max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}.brands{grid-template-columns:1fr}}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.wrap{padding:0 18px}.controls-in{gap:10px}}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}.brands{grid-template-columns:1fr}.briefs{grid-template-columns:repeat(2,1fr)}.pattern-row{grid-template-columns:52px 1fr}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.wrap{padding:0 18px}.controls-in{gap:10px}.pattern-row{grid-template-columns:1fr}.briefs{grid-template-columns:1fr}}
 @media(max-width:460px){.grid{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--gold-soft)}
@@ -68,6 +96,7 @@ select{font:inherit;font-size:13px;padding:8px 30px 8px 13px;border:1px solid va
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .badges{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none}
 .pill{font-size:10.5px;font-weight:600;letter-spacing:.03em;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(4px);box-shadow:0 1px 4px rgba(0,0,0,.1);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pill .dot{width:7px;height:7px;min-width:7px;flex:0 0 7px;margin:0}
 .pill.live{color:var(--live)} .pill.retired{color:var(--retired)}
 .pill.var{color:var(--ink)}
 .seal{position:absolute;bottom:10px;left:10px;font-family:'Playfair Display',serif;font-style:italic;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--gold),#8E6F47);padding:5px 12px;border-radius:999px;box-shadow:0 3px 12px rgba(142,111,71,.4)}
@@ -77,6 +106,7 @@ select{font:inherit;font-size:13px;padding:8px 30px 8px 13px;border:1px solid va
 .run small{font-family:Inter;font-size:11px;color:var(--ink-soft);font-weight:400;letter-spacing:.04em}
 .cta{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--gold);text-transform:uppercase}
 .copy{font-size:12.5px;color:var(--ink-soft);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+.card .angle-chip{margin-bottom:10px}
 .sig{display:flex;gap:3px;margin-top:11px}
 .sig i{height:3px;flex:1;border-radius:2px;background:var(--line)}
 .sig i.on{background:var(--gold)}
@@ -91,6 +121,12 @@ select{font:inherit;font-size:13px;padding:8px 30px 8px 13px;border:1px solid va
 .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:18px 0;font-size:13px}
 .kv dt{color:var(--ink-soft)} .kv dd{margin:0;font-weight:500}
 .lbinfo .copy2{font-size:14px;color:var(--ink);line-height:1.6;-webkit-line-clamp:unset;display:block;border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+.lbblocks{display:grid;gap:12px;margin-top:16px}
+.lbblock{border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--ink-soft);line-height:1.55}
+.lbblock h4{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink);margin:0 0 5px}
+.lbblock.steal{border-top:0;border-left:3px solid var(--gold);background:#FBF6EC;padding:14px 15px}
+.format-line{font-size:12px;color:var(--ink-soft);margin-top:14px}
+.format-line b{color:var(--ink)}
 .lbbtn{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13px;font-weight:600;color:#fff;background:var(--ink);padding:11px 18px;border-radius:10px;text-decoration:none;transition:background .2s}
 .lbbtn:hover{background:var(--gold)}
 .close{position:absolute;top:20px;right:24px;background:rgba(255,255,255,.9);border:0;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -109,14 +145,16 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--ink-soft
   <h1 class="serif">What is actually working in luxury silk advertising.</h1>
   <p>Meta only exposes two honest signals: how many <b>variants</b> a brand runs of a creative, and how long an ad has been <b>live</b>. Read together they reveal conviction — a brand does not keep a static running for months, or spin up many versions of it, unless it converts. Below, every competitor static ranked by those two signals.</p>
   <div class="legend">
-    <span><span class="dot" style="background:var(--gold)"></span><b>Proven winner</b> — live 45+ days &amp; multi-variant</span>
-    <span><span class="dot" style="background:var(--live)"></span><b>Live</b> — still spending today</span>
-    <span><span class="dot" style="background:var(--retired)"></span><b>Retired</b> — tested, then turned off</span>
-    <span><b>Variance</b> — versions of one creative in rotation</span>
+    <span class="legend-item"><span class="dot" style="background:var(--gold)"></span><span><b>Proven winner</b> — live 45+ days &amp; multi-variant</span></span>
+    <span class="legend-item"><span class="dot" style="background:var(--live)"></span><span><b>Live</b> — still spending today</span></span>
+    <span class="legend-item"><span class="dot" style="background:var(--retired)"></span><span><b>Retired</b> — tested, then turned off</span></span>
+    <span class="legend-item"><span><b>Variance</b> — versions of one creative in rotation</span></span>
   </div>
 </div></section>
 
 <div class="wrap"><div class="brands" id="brands"></div></div>
+
+<div class="wrap"><section class="playbook" id="playbook"></section></div>
 
 <div class="controls"><div class="wrap controls-in">
   <div class="tabs" id="tabs" role="tablist"></div>
@@ -143,8 +181,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--ink-soft
 <script src="data.js"></script>
 <script>
 const D=window.__DATA__;
+const P=window.__PLAYBOOK__;
 let cur='all_brands', st='all', sortBy='score';
 const $=s=>document.querySelector(s);
+const esc=s=>(s??'').toString().replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const tint=c=>/^#[0-9a-f]{6}$/i.test(c||'')?`${c}1A`:'rgba(169,136,91,.12)';
 const all=()=>D.flatMap(b=>b.ads.map(a=>({...a,brand:b.name,slug:b.slug})));
 
 // brand strip
@@ -156,11 +197,47 @@ $('#brands').innerHTML=D.map(b=>`<div class="bcard">
     <div class="stat"><div class="n serif" style="color:var(--gold)">${b.stats.proven}</div><div class="l">Proven</div></div>
   </div></div>`).join('');
 
+// playbook
+if(P){
+  const patterns=[...P.patterns].sort((a,b)=>a.rank-b.rank);
+  $('#playbook').innerHTML=`<div class="playbook-head">
+    <div class="eyebrow">Creative Playbook</div>
+    <h2>The Playbook -- what to actually build</h2>
+    <p class="playbook-read">${esc(P.read)}</p>
+  </div>
+  <div class="pattern-list">
+    ${patterns.map(p=>`<article class="pattern-row">
+      <div class="rank">#${p.rank}</div>
+      <div><span class="tag-chip" style="background:${esc(p.color)}">${esc(p.tag)}</span></div>
+      <div>
+        <div class="pattern-do">${esc(p.do)}</div>
+        <div class="pattern-ex">${esc(p.ex)}</div>
+        <div class="pattern-proof">${esc(p.proof)}</div>
+      </div>
+    </article>`).join('')}
+  </div>
+  <div class="briefs">
+    ${P.briefs.map(b=>`<article class="brief-card">
+      <div class="brief-top"><div class="brief-n">${b.n}</div><span class="priority ${b.priority==='Build first'?'first':''}">${esc(b.priority)}</span></div>
+      <h3>${esc(b.title)}</h3>
+      <span class="angle-chip">${esc(b.angle)}</span>
+      <p class="brief-headline">${esc(b.headline)}</p>
+      <p><strong>Shoot:</strong> ${esc(b.visual)}</p>
+      <p><strong>Why it works:</strong> ${esc(b.why)}</p>
+    </article>`).join('')}
+  </div>
+  <div class="avoid">
+    <h3>Do NOT do this</h3>
+    <ul>${P.avoid.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  </div>`;
+}
+
 // tabs
 const tabs=[{k:'all_brands',n:'All brands'},...D.map(b=>({k:b.slug,n:b.name}))];
 $('#tabs').innerHTML=tabs.map((t,i)=>`<button class="tab" role="tab" data-k="${t.k}" aria-selected="${i===0}">${t.n}</button>`).join('');
 
 function sig(a){const s=a.proven?3:(a.status==='active'&&(a.days||0)>=21)||a.variantNum>=3?2:1;return `<div class="sig">${[1,2,3].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>`}
+function angleChip(a){return a.angleTag?`<span class="angle-chip" style="color:${esc(a.angleColor)};border-color:${esc(a.angleColor)};background:${tint(a.angleColor)}">${esc(a.angleTag)}</span>`:''}
 
 function card(a){
   const live=a.status==='active';
@@ -169,14 +246,15 @@ function card(a){
     <div class="thumb">
       <img loading="lazy" src="${a.img}" alt="${a.brand} static ad" onerror="this.parentElement.style.background='var(--line-soft)';this.style.display='none'">
       <div class="badges">
-        <span class="pill ${live?'live':'retired'}"><span class="dot" style="background:currentColor;margin:0"></span>${live?'Live':'Retired'}</span>
+        <span class="pill ${live?'live':'retired'}"><span class="dot" style="background:currentColor"></span><span>${live?'Live':'Retired'}</span></span>
         <span class="pill var">${a.variantLabel}</span>
       </div>
       ${a.proven?'<span class="seal">Proven</span>':''}
     </div>
     <div class="meta">
+      ${angleChip(a)}
       <div class="row"><span class="run serif">${runtime}</span><span class="cta">${a.cta||''}</span></div>
-      <div class="copy">${(a.adText||'').replace(/</g,'&lt;')||'<span style=opacity:.5>No primary text</span>'}</div>
+      <div class="copy">${esc(a.adText)||'<span style=opacity:.5>No primary text</span>'}</div>
       ${sig(a)}
     </div>
   </article>`;
@@ -197,6 +275,7 @@ function openLb(a){
    <div class="lbinfo">
      <div class="eyebrow">${a.brand}</div>
      <h3 class="serif">${a.proven?'Proven winner':live?'Live creative':'Retired creative'}</h3>
+     ${angleChip(a)}
      <dl class="kv">
        <dt>Status</dt><dd style="color:${live?'var(--live)':'var(--retired)'}">${live?'Running today':'Turned off'}</dd>
        <dt>Runtime</dt><dd>${live&&a.days!=null?a.days+' days live':'— (no public date)'}</dd>
@@ -204,7 +283,12 @@ function openLb(a){
        ${a.cta?`<dt>CTA</dt><dd>${a.cta}</dd>`:''}
        <dt>Library ID</dt><dd>${a.id}</dd>
      </dl>
-     <div class="copy2">${(a.adText||'No primary text captured.').replace(/</g,'&lt;')}</div>
+     <div class="copy2">${esc(a.adText||'No primary text captured.')}</div>
+     <div class="format-line"><b>Format / Shoot:</b> ${esc(a.format||'Not specified')}</div>
+     <div class="lbblocks">
+       ${a.why?`<section class="lbblock"><h4>Why this format works</h4>${esc(a.why)}</section>`:''}
+       ${a.steal?`<section class="lbblock steal"><h4>Steal this for Miraelle</h4>${esc(a.steal)}</section>`:''}
+     </div>
      ${a.landing?`<a class="lbbtn" href="${a.landing}" target="_blank" rel="noopener">Open landing page →</a>`:''}
    </div>`;
   $('#lb').classList.add('open');
